@@ -1,0 +1,46 @@
+{
+  "name": "arch-inspector",
+  "version": "1.0.0",
+  "description": "> **Analyze. Understand. Refactor.**",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "example": "examples"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "analyze": "tsx src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Henriqaraujo1/arch-inspector.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Henriqaraujo1/arch-inspector/issues"
+  },
+  "homepage": "https://github.com/Henriqaraujo1/arch-inspector#readme",
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "cli-table3": "^0.6.5",
+    "commander": "^15.0.0",
+    "fast-glob": "^3.3.3",
+    "fs-extra": "^11.3.6",
+    "ora": "^9.4.1",
+    "ts-morph": "^28.0.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "eslint-config-prettier": "^10.1.8",
+    "nodemon": "^3.1.14",
+    "prettier": "^3.9.5",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2"
+  }
+}
