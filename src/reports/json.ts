@@ -1,25 +1,17 @@
 import fs from "fs-extra";
 
-import { Project } from "../models/project";
-
 export class JsonReport {
-
-  async generate(project: Project) {
-
+  async generate(data: any) {
     await fs.ensureDir("output/json");
 
     await fs.writeJson(
+      "output/json/architecture.json",
 
-      "output/json/project.json",
-
-      project,
+      data,
 
       {
-        spaces: 2
-      }
-
+        spaces: 2,
+      },
     );
-
   }
-
 }

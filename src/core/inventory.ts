@@ -1,6 +1,6 @@
 import path from "path";
 import { readText } from "../utils/file";
-import { FileInfo } from "../models/fileInfo";
+import { FileInfo } from "./models/FileInfo";
 
 export class Inventory {
 

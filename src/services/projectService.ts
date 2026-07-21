@@ -1,35 +1,62 @@
 import path from "path";
-import { readText } from "../utils/file";
-import { FileInfo } from "../models/fileInfo";
 
-export class Inventory {
+import { Scanner } from "../core/scanner";
+import { Inventory } from "../core/inventory";
+import { Project } from "../core/models/Project";
+import { PackageDetector } from "../detectors/PackageDetector";
+import { FrameworkDetector } from "../detectors/FrameworkDetector";
+import { StructureDetector } from "../detectors/StructureDetector";
+import { ReactParser } from "../core/parser/ReactParser";
+import { ReactAnalyzer } from "../analyzers/ReactAnalyzer";
 
-  async build(files: string[]): Promise<FileInfo[]> {
+export class ProjectService {
+  async load(root: string): Promise<Project> {
+    const scanner = new Scanner();
 
-    const inventory: FileInfo[] = [];
+    const inventory = new Inventory();
 
-    for (const file of files) {
+    const files = await scanner.scan(root);
 
-      const text = await readText(file);
+    const packageDetector = new PackageDetector();
 
-      inventory.push({
+    const packageInfo = await packageDetector.detect(root);
 
-        name: path.basename(file),
+    const frameworkDetector = new FrameworkDetector();
 
-        path: file,
+    const framework = frameworkDetector.detect(packageInfo);
 
-        extension: path.extname(file),
+    const structureDetector = new StructureDetector();
 
-        lines: text.split("\n").length,
+    const structure = await structureDetector.detect(root);
 
-        size: text.length
+    const mainFile = files.find((file) => file.endsWith(".tsx"));
 
-      });
+    let reactAnalysis;
 
+    if (mainFile) {
+      const parser = new ReactParser();
+
+      const analyzer = new ReactAnalyzer();
+
+      const source = parser.load(mainFile);
+
+      reactAnalysis = analyzer.analyze(source);
     }
 
-    return inventory;
+    return {
+      name: packageInfo?.name || path.basename(root),
 
+      root,
+
+      framework: framework,
+
+      structure,
+
+      reactAnalysis,
+
+      package: packageInfo,
+
+      files: await inventory.build(files),
+    };
   }
-
 }

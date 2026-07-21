@@ -1,17 +1,6 @@
 export type FrameworkType =
-  | "React"
-  | "Next"
-  | "Node"
-  | "Vue"
-  | "Angular"
-  | "Unknown";
+  "React" | "Next.js" | "Vue" | "Angular" | "Express" | "NestJS" | "Unknown";
 
-export type LanguageType =
-  | "JavaScript"
-  | "TypeScript";
+export type LanguageType = "JavaScript" | "TypeScript";
 
-export type FileExtension =
-  | ".ts"
-  | ".tsx"
-  | ".js"
-  | ".jsx";
+export type FileExtension = ".ts" | ".tsx" | ".js" | ".jsx";

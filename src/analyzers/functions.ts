@@ -1,10 +1,11 @@
-import { Analyzer } from "../models/Analyzer";
+import { SourceFile } from "ts-morph";
+import { Analyzer } from "../core/models/Analyzer";
 
 export class FunctionsAnalyzer implements Analyzer {
 
     name = "Functions";
 
-    analyze(file) {
+    analyze(file: SourceFile) {
 
         const functions = file.getFunctions();
 
@@ -14,14 +15,12 @@ export class FunctionsAnalyzer implements Analyzer {
 
             file: file.getFilePath(),
 
-            data: functions.map(f => ({
+            data: functions.map((f) => ({
 
                 name: f.getName(),
 
                 lines:
-
                     f.getEndLineNumber() -
-
                     f.getStartLineNumber()
 
             }))

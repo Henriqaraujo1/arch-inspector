@@ -1,5 +1,5 @@
 import { Logger } from "./utils/logger";
-import { ProjectService } from "./services/projectService";
+import { ProjectService } from "./services/ProjectService";
 import { JsonReport } from "./reports/json";
 
 async function main() {
