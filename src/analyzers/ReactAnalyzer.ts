@@ -1,14 +1,14 @@
 import { SourceFile } from "ts-morph";
 import { ReactAnalysis } from "../core/models/ReactAnalysis";
 import { StateAnalyzer } from "./StateAnalyzer";
+import { AnalyzerEngine } from "../core/engine/AnalyzerEngine";
 
 export class ReactAnalyzer {
   analyze(source: SourceFile): ReactAnalysis {
-    const stateAnalyzer = new StateAnalyzer();
-
-    const states = stateAnalyzer.analyze(source);
+    const engine = new AnalyzerEngine();
 
     const text = source.getFullText();
+    const analysis = engine.analyze(source);
 
     const imports = source.getImportDeclarations().map((item) => ({
       module: item.getModuleSpecifierValue(),
@@ -67,7 +67,9 @@ export class ReactAnalyzer {
 
         useCallback: text.match(/useCallback/g)?.length ?? 0,
       },
-      states,
+      states: analysis.states,
+
+      modules: analysis.modules,
     };
   }
 }

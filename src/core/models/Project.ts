@@ -2,19 +2,20 @@ import type { FileInfo } from "./FileInfo";
 import type { FrameworkType } from "../../types";
 import type { PackageInfo } from "./PackageInfo";
 import type { ProjectStructure } from "./ProjectStructure";
+import type { ReactAnalysis } from "./ReactAnalysis";
 
 export interface Project {
+  name: string;
 
-    name: string;
+  root: string;
 
-    root: string;
+  framework: FrameworkType;
 
-    framework: FrameworkType;
+  package?: PackageInfo | null;
 
-    package?: PackageInfo | null;
+  files: FileInfo[];
 
-    files: FileInfo[];
+  structure?: ProjectStructure;
 
-    structure?: ProjectStructure;
-
+  reactAnalysis?: ReactAnalysis;
 }
